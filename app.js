@@ -1,6 +1,6 @@
-const express = require("express");
-const { spawn } = require("child_process");
-const cors = require("cors");
+import express from "express";
+import { spawn } from "child_process";
+import cors from "cors";
 const app = express();
 app.use(express.json({ limit: "10mb" })); // For long prompts
 app.use(cors());
@@ -81,9 +81,6 @@ app.post("/v1/chat/completions", async (req, res) => {
   });
 });
 
-/**
- * Helper function to format an MLX output chunk into OpenAI SSE format.
- */
 function formatChunk(content, id, model, isFirst) {
   // For the first chunk, OpenAI usually sends the role ("assistant")
   const roleContent = isFirst ? { role: "assistant", content } : { content };
